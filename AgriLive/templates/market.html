@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Market Prices - AgriLive</title>
+  <link rel="stylesheet" href="static/styles.css" />
+  <style>
+    .edit-controls {
+      margin: 10px 0;
+    }
+
+    button {
+      margin-right: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 90%;
+      padding: 3px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Current Market Prices</h1>
+    <nav>
+      <a href="{{ url_for('index') }}">Home</a>
+      <a href="{{ url_for('future') }}">Future Trends</a>
+      <a href="{{ url_for('laborers') }}">Find Laborers</a>
+      <a href="{{ url_for('transport') }}">Transport Services</a>
+      <a href="{{ url_for('markets') }}">Nearby Markets</a>
+      <a href="{{ url_for('about') }}">About Us</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Search bar -->
+    <input type="text" id="searchBar" placeholder="Search for a crop..." onkeyup="searchCrops()" />
+
+    <!-- Edit buttons -->
+    <!-- Search bar with Edit button beside it -->
+    
+   <div style="margin-left: 10px;">
+      <button onclick="toggleEdit(true)" id="editBtn" style="background-color: red; color: white;">Edit Table</button>
+      <button onclick="saveChanges()" id="saveBtn" style="display: none;">Save</button>
+      <button onclick="cancelEdit()" id="cancelBtn" style="display: none;">Cancel</button>
+    </div>
+   </div>
+  
+
+    <!-- Table -->
+    <table id="marketTable">
+      <thead>
+        <tr>
+          <th>Crop Name</th>
+          <th>Current Price (₹ per ton)</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </main>
+
+  <script>
+    let cropData = {
+      crops: [
+        { "name": "Wheat (गहू)", "price": 25000 },
+        { "name": "Rice (तांदूळ)", "price": 35000 },
+        { "name": "Corn (मका)", "price": 20000 },
+        { "name": "Barley (जव)", "price": 28000 },
+        { "name": "Sugarcane (उस)", "price": 40000 },
+        { "name": "Soybean (सोयाबीन)", "price": 50000 },
+        { "name": "Cotton (कापूस)", "price": 60000 },
+        { "name": "Tomato (टमाटर)", "price": 15000 },
+        { "name": "Onion (कांदा)", "price": 12000 },
+        { "name": "Potato (बटाटा)", "price": 18000 },
+        { "name": "Carrot (गाजर)", "price": 22000 },
+        { "name": "Garlic (लसूण)", "price": 80000 },
+        { "name": "Ginger (आले)", "price": 90000 },
+        { "name": "Chili (मिरची)", "price": 70000 },
+        { "name": "Peas (मटर)", "price": 30000 },
+        { "name": "Lentils (डाळ)", "price": 55000 },
+        { "name": "Mustard (मोहरी)", "price": 45000 },
+        { "name": "Groundnut (शेंगदाणा)", "price": 50000 },
+        { "name": "Sunflower Seeds (सूर्यफूल बियाणे)", "price": 65000 },
+        { "name": "Banana (केळी)", "price": 10000 },
+        { "name": "Apple (सफरचंद)", "price": 120000 },
+        { "name": "Grapes (द्राक्षे)", "price": 90000 },
+        { "name": "Mango (आंबा)", "price": 110000 },
+        { "name": "Pineapple (अननस)", "price": 80000 },
+        { "name": "Papaya (पपई)", "price": 40000 },
+        { "name": "Coconut (नारळ)", "price": 30000 },
+        { "name": "Strawberry (स्ट्रॉबेरी)", "price": 150000 },
+        { "name": "Pomegranate (डाळिंब)", "price": 100000 },
+        { "name": "Coffee Beans (कॉफी बियाणे)", "price": 200000 },
+        { "name": "Tea Leaves (चहा पाने)", "price": 180000 },
+        { "name": "Cashew Nut (काजू)", "price": 700000 },
+        { "name": "Almond (बदाम)", "price": 800000 },
+        { "name": "Walnut (अक्रोड)", "price": 900000 },
+        { "name": "Cucumber (काकडी)", "price": 25000 },
+        { "name": "Brinjal (वांगे)", "price": 18000 },
+        { "name": "Lady Finger (भेंडी)", "price": 20000 }
+      ]
+    };
+
+    let isEditing = false;
+    const tableBody = document.querySelector("#marketTable tbody");
+
+    function renderTable(editMode = false) {
+      tableBody.innerHTML = "";
+      cropData.crops.forEach((crop, index) => {
+        const row = document.createElement("tr");
+        row.innerHTML = editMode
+          ? `
+            <td><input type="text" value="${crop.name}" data-index="${index}" class="edit-name" /></td>
+            <td><input type="number" value="${crop.price}" data-index="${index}" class="edit-price" /></td>
+          `
+          : `
+            <td>${crop.name}</td>
+            <td>₹${crop.price.toLocaleString()}</td>
+          `;
+        tableBody.appendChild(row);
+      });
+    }
+
+    function toggleEdit(enable) {
+      isEditing = enable;
+      document.getElementById("editBtn").style.display = enable ? "none" : "inline-block";
+      document.getElementById("saveBtn").style.display = enable ? "inline-block" : "none";
+      document.getElementById("cancelBtn").style.display = enable ? "inline-block" : "none";
+      renderTable(enable);
+    }
+
+    function saveChanges() {
+      const nameInputs = document.querySelectorAll(".edit-name");
+      const priceInputs = document.querySelectorAll(".edit-price");
+
+      nameInputs.forEach((input, i) => {
+        cropData.crops[i].name = input.value.trim();
+      });
+
+      priceInputs.forEach((input, i) => {
+        const val = parseInt(input.value.trim());
+        cropData.crops[i].price = isNaN(val) ? 0 : val;
+      });
+
+      toggleEdit(false);
+    }
+
+    function cancelEdit() {
+      toggleEdit(false);
+    }
+
+    function searchCrops() {
+      const input = document.getElementById("searchBar").value.toLowerCase();
+      const rows = document.querySelectorAll("#marketTable tbody tr");
+      rows.forEach(row => {
+        const cropName = row.cells[0].textContent.toLowerCase();
+        row.style.display = cropName.includes(input) ? "" : "none";
+      });
+    }
+
+    // Initial render
+    renderTable();
+  </script>
+</body>
+
+</html>

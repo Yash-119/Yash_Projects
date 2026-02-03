@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customization - Grafica</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="customization.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">Grafica</div>
+    <nav class="nav-bar">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="clothes.html">Clothes</a></li>
+        <li><a href="sweaters.html">Sweaters</a></li>
+        <li><a href="mugs.html">Mugs</a></li>
+        <li><a href="keychains.html">Keychains</a></li>
+        <li><a href="customer-service.html">Customer Service</a></li>
+        <li><a href="customization.html" class="active">Customization</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="customization">
+    <h1>Customize Your Product</h1>
+    <p>Upload your product image and add custom elements to create your unique design.</p>
+
+    <!-- Upload Area -->
+    <div class="upload-area">
+      <input type="file" id="product-upload" accept="image/*">
+      <label for="product-upload" class="btn-primary">Upload Product</label>
+    </div>
+
+    <!-- Customization Panel -->
+    <div class="customization-panel">
+      <h3>Customization Tools:</h3>
+      <button class="tool-btn" id="add-text">Add Text</button>
+      <button class="tool-btn" id="add-logo">Add Logo</button>
+    </div>
+
+    <!-- Preview Area -->
+    <div class="preview-area">
+      <canvas id="customization-canvas"></canvas>
+    </div>
+
+    <button class="btn-primary" id="save-design">Save Design</button>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2024 Grafica. All rights reserved.</p>
+  </footer>
+</body>
+</html>

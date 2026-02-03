@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Laborers - AgriLive</title>
+    <link rel="stylesheet" href="static/styles.css">
+</head>
+
+<body>
+    <header>
+        <h1>Find Farm Laborers</h1>
+        <nav>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('market') }}">Market Prices</a>
+            <a href="{{ url_for('future') }}">Future Trends</a>
+            <a href="{{ url_for('transport') }}">Transport Services</a>
+            <a href="{{ url_for('markets') }}">Nearby Markets</a>
+            <a href="{{ url_for('about') }}">About Us</a>
+
+        </nav>
+    </header>
+
+    <main>
+        <section class="labor-search">
+            <h2>Search for Farm Laborers</h2>
+            <p>Need extra hands on your farm? Find experienced laborers in your area.</p>
+            <input type="text" id="searchLabor" placeholder="Enter location or skill (e.g., harvesting)">
+            <button onclick="searchLaborers()">Search</button>
+        </section>
+
+        <section class="labor-list">
+            <h2>Available Laborers</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Experience</th>
+                        <th>Location</th>
+                        <th>Contact</th>
+                    </tr>
+                </thead>
+                <tbody id="laborTable">
+                    <tr>
+                        <td>Ram Singh</td>
+                        <td>5 years (Harvesting)</td>
+                        <td>Punjab</td>
+                        <td><button>Contact</button></td>
+                    </tr>
+                    <tr>
+                        <td>Amit Kumar</td>
+                        <td>3 years (Plowing)</td>
+                        <td>Uttar Pradesh</td>
+                        <td><button>Contact</button></td>
+                    </tr>
+                    <tr>
+                        <td>Suraj Patel</td>
+                        <td>4 years (Irrigation)</td>
+                        <td>Madhya Pradesh</td>
+                        <td><button>Contact</button></td>
+                    </tr>
+                    <tr>
+                        <td>Vikram Yadav</td>
+                        <td>6 years (Seed Sowing)</td>
+                        <td>Bihar</td>
+                        <td><button>Contact</button></td>
+                    </tr>
+                    <tr>
+                        <td>Rajesh Verma</td>
+                        <td>7 years (Tractor Operation)</td>
+                        <td>Rajasthan</td>
+                        <td><button>Contact</button></td>
+                    </tr>
+                    <tr>
+                        <td>Arun Sharma</td>
+                        <td>4 years (Fertilizer Application)</td>
+                        <td>Haryana</td>
+                        <td><button>Contact</button></td>
+                    </tr>
+                    <tr>
+                        <td>Mohit Reddy</td>
+                        <td>8 years (Pesticide Spraying)</td>
+                        <td>Telangana</td>
+                        <td><button>Contact</button></td>
+                    </tr>
+                    <tr>
+                        <td>Kuldeep Singh</td>
+                        <td>5 years (Weed Removal)</td>
+                        <td>Punjab</td>
+                        <td><button>Contact</button></td>
+                    </tr>
+                    <tr>
+                        <td>Prakash Jha</td>
+                        <td>6 years (Greenhouse Farming)</td>
+                        <td>Jharkhand</td>
+                        <td><button>Contact</button></td>
+                    </tr>
+                    <tr>
+                        <td>Sanjay Das</td>
+                        <td>4 years (Paddy Cultivation)</td>
+                        <td>West Bengal</td>
+                        <td><button>Contact</button></td>
+                    </tr>
+                    <tr>
+                        <td>Rahul Mehta</td>
+                        <td>3 years (Fruit Picking)</td>
+                        <td>Himachal Pradesh</td>
+                        <td><button>Contact</button></td>
+                    </tr>
+                    <tr>
+                        <td>Anil Kumar</td>
+                        <td>9 years (Organic Farming)</td>
+                        <td>Uttarakhand</td>
+                        <td><button>Contact</button></td>
+                    </tr>
+                    <tr>
+                        <td>Shivam Joshi</td>
+                        <td>2 years (Drip Irrigation)</td>
+                        <td>Gujarat</td>
+                        <td><button>Contact</button></td>
+                    </tr>
+                    <tr>
+                        <td>Krishna Rao</td>
+                        <td>7 years (Sugarcane Farming)</td>
+                        <td>Karnataka</td>
+                        <td><button>Contact</button></td>
+                    </tr>
+                    <tr>
+                        <td>Suresh Babu</td>
+                        <td>6 years (Cotton Farming)</td>
+                        <td>Andhra Pradesh</td>
+                        <td><button>Contact</button></td>
+                    </tr>
+                    <tr>
+                        <td>Deepak Singh</td>
+                        <td>5 years (Livestock Care)</td>
+                        <td>Uttar Pradesh</td>
+                        <td><button>Contact</button></td>
+                    </tr>
+                    <tr>
+                        <td>Harish Yadav</td>
+                        <td>3 years (Horticulture)</td>
+                        <td>Maharashtra</td>
+                        <td><button>Contact</button></td>
+                    </tr>
+                    <tr>
+                        <td>Vinod Sharma</td>
+                        <td>4 years (Tea Plantation)</td>
+                        <td>Assam</td>
+                        <td><button>Contact</button></td>
+                    </tr>
+                    <tr>
+                        <td>Naresh Choudhary</td>
+                        <td>2 years (Cashew Processing)</td>
+                        <td>Goa</td>
+                        <td><button>Contact</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 AgriLive | Helping Farmers Connect with Skilled Labor</p>
+    </footer>
+
+    <script>
+        function searchLaborers() {
+            let input = document.getElementById("searchLabor").value.toLowerCase();
+            let rows = document.querySelectorAll("#laborTable tr");
+
+            rows.forEach(row => {
+                let text = row.innerText.toLowerCase();
+                if (text.includes(input)) {
+                    row.style.display = "";
+                } else {
+                    row.style.display = "none";
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

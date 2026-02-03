@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nearby Markets - AgriLive</title>
+    <link rel="stylesheet" href="static/styles.css">
+</head>
+
+<body>
+    <header>
+        <h1>Nearby Markets</h1>
+        <nav>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('market') }}">Market Prices</a>
+            <a href="{{ url_for('future') }}">Future Trends</a>
+            <a href="{{ url_for('laborers') }}">Find Laborers</a>
+            <a href="{{ url_for('transport') }}">Transport Services</a>
+            <a href="{{ url_for('about') }}">About Us</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Find Markets Near You</h2>
+
+        <!-- Location Input -->
+        <div class="location-input">
+            <label for="location">Enter Your Location:</label>
+            <input type="text" id="location" placeholder="e.g., Jaipur, Rajasthan">
+            <button onclick="findMarkets()">Search</button>
+        </div>
+
+        <!-- Market Lists -->
+        <h2>🛒 Big Markets</h2>
+        <ul id="big-markets">
+            <li>Mahatma Phule Mandai, Pune</li>
+            <li>Shri Chhatrapati Shivaji Market Yard, Pune</li>
+            <li>Byculla Vegetable Market, Mumbai</li>
+            <li>Crawford Market (Mahatma Jyotiba Phule Mandai), Mumbai</li>
+            <li>Nagpur APMC Market, Kalamna</li>
+            <li>Cotton Market, Nagpur</li>
+            <li>Sarafa Bazaar, Nagpur</li>
+            <li>Gulmandi, Aurangabad</li>
+            <li>Connaught Shopping Market, Aurangabad</li>
+            <li>Lonand Market Yard</li>
+            <li>Satara Mega Food Park, Satara</li>
+            <li>Laxmi Road Market, Pune</li>
+        </ul>
+
+        <h2>🛍️ Local Markets</h2>
+        <ul id="local-markets">
+            <li>Munawwar Ayyaj Bagwan, Karad</li>
+            <li>Fresh Market, Karad</li>
+            <li>Agricultural Produce Market Committee (APMC), Karad</li>
+            <li>Panchgani Market, Panchgani</li>
+            <li>Wai Local Market, Wai</li>
+            <li>Satara Local Market, Satara</li>
+            <li>Shivaji Nagar Market, Karad</li>
+        </ul>
+
+        <!-- Map Section (Image) -->
+        <h2>📍 Market Locations on Map</h2>
+        <div id="map">
+            <!-- Replace with the actual map image you want to use -->
+            <img src="static\Maps.png" alt="Market Locations Map" style="width: 100%; height: auto;">
+        </div>
+    </main>
+
+    <script src="markets.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Grafica</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="logo">Grafica</div>
+    <nav class="nav-bar">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="clothes.html">Clothes</a></li>
+        <li><a href="sweaters.html">Sweaters</a></li>
+        <li><a href="mugs.html">Mugs</a></li>
+        <li><a href="keychains.html">Keychains</a></li>
+        <li><a href="customer-service.html">Customer Service</a></li>
+        <li><a href="customization.html">Customization</a></li>
+        <li><a href="about-us.html">About Us</a></li>
+        <li><a href="contact-us.html" class="active">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="contact-us">
+    <h1>Contact Us</h1>
+    <p>We'd love to hear from you! Whether you have a question, suggestion, or feedback, feel free to reach out to us.</p>
+    
+    <!-- Contact Form -->
+    <form action="submit-form.php" method="POST" class="contact-form">
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" placeholder="Your Full Name" required>
+      
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" placeholder="Your Email Address" required>
+      
+      <label for="subject">Subject:</label>
+      <input type="text" id="subject" name="subject" placeholder="Subject" required>
+      
+      <label for="message">Message:</label>
+      <textarea id="message" name="message" rows="5" placeholder="Your Message" required></textarea>
+      
+      <button type="submit" class="btn-primary">Send Message</button>
+    </form>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2024 Grafica. All rights reserved.</p>
+  </footer>
+</body>
+</html>

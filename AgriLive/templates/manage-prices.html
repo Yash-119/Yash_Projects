@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Prices - AgriLive Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    {% extends "admin-dashboard.html" %}
+    
+    {% block content %}
+    <div class="card">
+        <h2>Price Management</h2>
+        <a href="#" class="btn btn-add">Add New Price</a>
+        <table>
+            <thead>
+                <tr>
+                    <th>Crop</th>
+                    <th>Market</th>
+                    <th>Price</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for price in prices %}
+                <tr>
+                    <td>{{ price.crop_name }}</td>
+                    <td>{{ price.market_name }}</td>
+                    <td>₹{{ price.price }}</td>
+                    <td>{{ price.date }}</td>
+                    <td>
+                        <a href="{{ url_for('edit_price', price_id=price.price_id) }}" class="btn btn-edit">Edit</a>
+                        <a href="{{ url_for('delete_price', price_id=price.price_id) }}" class="btn btn-delete">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endblock %}
+</body>
+</html>

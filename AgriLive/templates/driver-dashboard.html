@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driver Dashboard - AgriLive</title>
+    <link rel="stylesheet" href="static/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Driver Dashboard</h1>
+        <nav>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('transport') }}">Transport Services</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </nav>
+    </header>
+
+    <main class="dashboard-container">
+        <section class="driver-profile">
+            <h2>Your Profile</h2>
+            <div class="profile-info">
+                <p><strong>Name:</strong> {{ driver.full_name }}</p>
+                <p><strong>Mobile:</strong> {{ driver.mobile }}</p>
+                <p><strong>Location:</strong> {{ driver.district }}, {{ driver.state }}</p>
+                <p><strong>Vehicle Type:</strong> {{ driver.vehicle_type }}</p>
+                <p><strong>Capacity:</strong> {{ driver.capacity_kg }} kg</p>
+                <p><strong>Status:</strong> {{ driver.availability }}</p>
+            </div>
+            <div class="profile-actions">
+                <button onclick="toggleAvailability()">Toggle Availability</button>
+            </div>
+        </section>
+
+        <section class="driver-requests">
+            <h2>Transport Requests</h2>
+            <p>You'll see requests from farmers here when available.</p>
+            <!-- This can be expanded later to show actual requests -->
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 AgriLive | Driver Dashboard</p>
+    </footer>
+
+    <script>
+        function toggleAvailability() {
+            // This would be connected to an API endpoint to update availability
+            alert("Availability status will be toggled. This will be implemented with backend functionality.");
+        }
+    </script>
+</body>
+</html>

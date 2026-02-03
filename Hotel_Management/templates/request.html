@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Booking Request</title>
+    <!-- Link to CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Request a Room</h2>
+
+        <!-- Display the available room details -->
+        <h3>Room: {{ room.room_number }} ({{ room.room_type }})</h3>
+        <p>Price per night: ${{ room.price_per_night }}</p>
+        <p>Room Description: {{ room.description }}</p>
+
+        <!-- Form to submit booking request -->
+        <form method="POST" action="{{ url_for('book_room', room_id=room.room_id) }}">
+            <label for="check_in">Check-In Date:</label>
+            <input type="date" id="check_in" name="check_in" required>
+
+            <label for="check_out">Check-Out Date:</label>
+            <input type="date" id="check_out" name="check_out" required>
+
+            <button type="submit">Request Booking</button>
+        </form>
+
+        <a href="{{ url_for('rooms') }}">Back to available rooms</a>
+    </div>
+</body>
+</html>

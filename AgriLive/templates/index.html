@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriLive - Live Crop Prices & Market Trends</title>
+    <link rel="stylesheet" href="static/styles.css">
+</head>
+
+<body>
+    <header>
+        <h1>AgriLive</h1>
+        <nav>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('market') }}">Market Prices</a>
+            <a href="{{ url_for('future') }}">Future Trends</a>
+            <a href="{{ url_for('laborers') }}">Find Laborers</a>
+            <a href="{{ url_for('transport') }}">Transport Services</a>
+            <a href="{{ url_for('markets') }}">Nearby Markets</a>
+            <a href="{{ url_for('about') }}">About Us</a>
+        </nav>
+        <!-- Login Buttons -->
+        <div class="login-buttons" style="text-align: center; margin-top: 20px;">
+            <!-- Farmer Login Button -->
+            <a href="{{ url_for('farmer_login') }}" style="display: inline-block; padding: 12px 25px; margin: 10px; font-size: 16px; font-weight: bold; 
+                      text-decoration: none; border-radius: 5px; background-color: #27ae60; color: white; 
+                      border: 2px solid #1e8449; transition: background 0.3s ease, transform 0.2s ease;"
+                onmouseover="this.style.backgroundColor='#1e8449'; this.style.transform='scale(1.05)';"
+                onmouseout="this.style.backgroundColor='#27ae60'; this.style.transform='scale(1)';">
+                👨‍🌾 Farmer Login
+            </a>
+
+            <!-- Admin Login Button -->
+            <a href="{{ url_for('admin_login') }}" style="display: inline-block; padding: 12px 25px; margin: 10px; font-size: 16px; font-weight: bold; 
+                      text-decoration: none; border-radius: 5px; background-color: #e74c3c; color: white; 
+                      border: 2px solid #c0392b; transition: background 0.3s ease, transform 0.2s ease;"
+                onmouseover="this.style.backgroundColor='#c0392b'; this.style.transform='scale(1.05)';"
+                onmouseout="this.style.backgroundColor='#e74c3c'; this.style.transform='scale(1)';">
+                🔑 Admin Login
+            </a>
+        </div>
+
+    </header>
+
+    <main>
+        <!-- Hero Section with Image -->
+        <section class="hero">
+            <img src="static/Gemini_Generated_Image_5k8ss05k8ss05k8s.jpeg" alt="Farmers working in the field">
+            <h2>Empowering Farmers with Real-Time Market Insights 🌾📊</h2>
+            <p>AgriLive is designed to provide farmers with **instant access to live market prices** and **future
+                predictions**.
+                By staying updated, farmers can **sell their crops at the right time** and **maximize their profits**
+                without relying on middlemen.
+                We aim to bridge the gap between farmers and the latest market trends, making information **accessible
+                from anywhere**.</p>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <h2>🌿 Key Features of AgriLive 🚜</h2>
+
+            <div class="feature-box">
+                <img src="static/Live Market.jpg" alt="Market price chart" class="feature-img-left">
+                <div class="feature-text-right">
+                    <h3>📉 Live Market Prices</h3>
+                    <p>Farmers need real-time information to **make the best decisions**. AgriLive provides **updated
+                        per-ton crop rates**
+                        across multiple markets, ensuring that farmers always know where they can get the best price for
+                        their produce.
+                        With this feature, farmers can avoid selling at lower prices and make **data-driven choices**
+                        for their sales.</p>
+                </div>
+            </div>
+
+            <div class="feature-box">
+                <div class="feature-text-left">
+                    <h3>📈 Future Price Trends</h3>
+                    <p>Market fluctuations can affect a farmer's income significantly. AgriLive helps farmers by
+                        providing **trend analysis**
+                        based on past data and current conditions. With future price predictions, farmers can **decide
+                        whether to sell immediately**
+                        or **wait for better prices**, reducing risks and improving profits.</p>
+                </div>
+                <img src="static/Future Price.jpg" alt="Graph showing future price trends" class="feature-img-right">
+            </div>
+
+            <div class="feature-box">
+                <img src="static/Market rates.jpg" alt="Comparing crop prices" class="feature-img-left">
+                <div class="feature-text-right">
+                    <h3>📊 Compare Market Rates</h3>
+                    <p>Not all markets offer the same price for a crop. Our **Market Comparison Tool** allows farmers to
+                        **see price differences**
+                        between various markets. This feature **reduces dependency on local traders** and gives farmers
+                        the flexibility to sell their
+                        crops where they can earn the most.</p>
+                </div>
+            </div>
+
+            <div class="feature-box">
+                <div class="feature-text-left">
+                    <h3>🔍 Search & Filter Crops</h3>
+                    <p>Farmers can now easily **search for specific crop prices** using our intuitive filter options.
+                        Whether they want to check
+                        the price of wheat, rice, or vegetables, our **quick-search feature** makes it effortless. No
+                        more scrolling through endless
+                        data—just enter the crop name and get the latest price instantly!</p>
+                </div>
+                <img src="static/Search and filter.jpg" alt="Farmer searching for crop prices"
+                    class="feature-img-right">
+            </div>
+
+            <div class="feature-box">
+                <img src="static/Smart Insights.jpg" alt="Farmer analyzing crop trends" class="feature-img-left">
+                <div class="feature-text-right">
+                    <h3>💡 Smart Insights for Farmers</h3>
+                    <p>AgriLive is not just about prices—it’s about **understanding the market**. Our platform provides
+                        **detailed analysis on crop demand**,
+                        seasonal variations, and **expected price hikes or drops**. Farmers can use these insights to
+                        **make informed decisions** and
+                        maximize their income.</p>
+        </section>
+
+        <!-- Call-to-Action Section -->
+        <section class="call-to-action">
+            <h2>📢 Stay Ahead with AgriLive!</h2>
+            <p>Track market trends, compare prices, and maximize your profits.</p>
+            <a href="{{url_for('markets')}}" class="cta-button">View Market Prices</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 AgriLive | Empowering Farmers with Market Insights</p>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - AgriLive</title>
+    <link rel="stylesheet" href="static/styles.css">
+</head>
+
+<body>
+    <header>
+        <h1>About AgriLive</h1>
+        <nav>
+            <a href="{{url_for('index')}}">Home</a>
+            <a href="{{url_for('market')}}">Current Market Prices</a>
+            <a href="{{url_for('laborers')}}">Find Laborers</a>
+            <a href="{{ url_for('transport') }}">Transport Services</a>
+            <a href="{{url_for('markets')}}">Nearby Markets</a>
+            <a href="{{url_for('about')}}">About Us</a>
+        </nav>
+    </header>
+
+    <main class="about-container">
+        <!-- Mission Section -->
+        <section class="about-section">
+            <img src="mission.jpg" alt="Farmers working in the field">
+            <div class="about-text">
+                <h2>🌿 Our Mission</h2>
+                <p>AgriLive is committed to **empowering farmers** with accurate, **real-time market prices**, helping
+                    them **maximize their profits** by making **smart selling decisions**. Our goal is to make
+                    agricultural trade more **transparent, fair, and accessible** for all.</p>
+            </div>
+        </section>
+
+        <!-- Vision Section -->
+        <section class="about-section reverse">
+            <div class="about-text">
+                <h2>🚜 Our Vision</h2>
+                <p>We envision a future where **every farmer** has access to the **best market insights** from their
+                    mobile or computer. By bridging the gap between **farmers, markets, and laborers**, we strive to
+                    **modernize agriculture** and improve **rural livelihoods**.</p>
+            </div>
+            <img src="vision.jpg" alt="Digital farming solutions">
+        </section>
+
+        <!-- Why Choose Us -->
+        <section class="about-section">
+            <img src="why-choose-us.jpg" alt="Farmer using technology">
+            <div class="about-text">
+                <h2>💡 Why Choose AgriLive?</h2>
+                <ul>
+                    <li>✅ **Live & Updated Market Prices** – Know the best selling rates instantly.</li>
+                    <li>✅ **Future Price Trends** – Get insights into price increases or drops.</li>
+                    <li>✅ **Compare Market Rates** – Sell your crops in the most profitable market.</li>
+                    <li>✅ **Find Skilled Laborers** – Hire the best workers for your fields.</li>
+                    <li>✅ **Easy to Use** – Simple and accessible for all farmers.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Contact Us -->
+        <section class="contact-section">
+            <h2>📞 Get in Touch</h2>
+            <p>Have questions? Want to partner with us? Reach out!</p>
+            <p>Email: <strong>support@agrilive.com</strong></p>
+            <p>Phone: <strong>+91 98765 43210</strong></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 AgriLive | Empowering Farmers with Market Insights</p>
+    </footer>
+</body>
+
+</html>

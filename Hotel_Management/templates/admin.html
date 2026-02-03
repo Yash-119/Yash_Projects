@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Booking Requests</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        table, th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background-color: #333; color: white; }
+        .btn { padding: 10px 15px; color: white; text-decoration: none; }
+        .approve { background-color: green; }
+        .reject { background-color: red; }
+    </style>
+</head>
+<body>
+    <h2>Admin Panel - Booking Requests</h2>
+    <table>
+        <tr>
+            <th>Room Number</th>
+            <th>Customer Name</th>
+            <th>Check-in</th>
+            <th>Check-out</th>
+            <th>Action</th>
+        </tr>
+        {% for request in pending_requests %}
+        <tr>
+            <td>{{ request.room_number }}</td>
+            <td>{{ request.name }}</td>
+            <td>{{ request.check_in }}</td>
+            <td>{{ request.check_out }}</td>
+            <td>
+                <form method="POST" action="{{ url_for('approve_booking', booking_id=request.booking_id) }}">
+                    <button type="submit" name="action" value="approve" class="btn approve">Approve</button>
+                    <button type="submit" name="action" value="reject" class="btn reject">Reject</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

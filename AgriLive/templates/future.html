@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Future Crop Price Trends - AgriLive</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="static/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Future Crop Price Trends</h1>
+        <nav>
+            <a href="{{url_for('index')}}">Home</a>
+            <a href="{{url_for('market')}}">Market Prices</a>
+            <a href="{{url_for('laborers')}}">Find Laborers</a>
+            <a href="{{ url_for('transport') }}">Transport Services</a>
+            <a href="{{url_for('markets')}}">Nearby Markets</a>
+            <a href="{{url_for('about')}}">About Us</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Table displaying price trends -->
+        <table id="priceTable">
+            <thead>
+                <tr>
+                    <th>Crop Name</th>
+                    <th>Current Price (₹ per Quinton)</th>
+                    <th>Future Price (₹ per Quinton)</th>
+                    <th>Trend</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Data will be inserted here -->
+            </tbody>
+        </table>
+
+        <!-- Chart for price trends -->
+        <canvas id="cropPriceChart"></canvas>
+    </main>
+
+    <script>
+        // Crop data with some decreasing prices
+        const crops = [
+            { name: "Wheat", price: 25000, futurePrice: 23000 },  // Decreased
+            { name: "Rice", price: 35000, futurePrice: 34000 },   // Decreased
+            { name: "Corn", price: 20000, futurePrice: 22000 },   // Increased
+            { name: "Barley", price: 28000, futurePrice: 27000 }, // Decreased
+            { name: "Sugarcane", price: 40000, futurePrice: 45000 }, // Increased
+            { name: "Soybean", price: 50000, futurePrice: 49000 },  // Decreased
+            { name: "Cotton", price: 60000, futurePrice: 62000 },    // Increased
+            { name: "Tomato", price: 15000, futurePrice: 14000 },    // Decreased
+            { name: "Onion", price: 12000, futurePrice: 13000 },     // Increased
+            { name: "Potato", price: 18000, futurePrice: 17500 },    // Decreased
+            { name: "Carrot", price: 22000, futurePrice: 23000 },    // Increased
+            { name: "Garlic", price: 80000, futurePrice: 78000 },    // Decreased
+            { name: "Ginger", price: 90000, futurePrice: 91000 },    // Increased
+            { name: "Chili", price: 70000, futurePrice: 69000 },     // Decreased
+            { name: "Peas", price: 30000, futurePrice: 29000 },      // Decreased
+            { name: "Lentils", price: 55000, futurePrice: 56000 },   // Increased
+            { name: "Mustard", price: 45000, futurePrice: 47000 },   // Increased
+            { name: "Groundnut", price: 50000, futurePrice: 48000 }, // Decreased
+            { name: "Sunflower Seeds", price: 65000, futurePrice: 67000 }, // Increased
+            { name: "Banana", price: 10000, futurePrice: 9500 },     // Decreased
+            { name: "Apple", price: 120000, futurePrice: 125000 },   // Increased
+            { name: "Grapes", price: 90000, futurePrice: 88000 },    // Decreased
+            { name: "Mango", price: 110000, futurePrice: 108000 },   // Decreased
+            { name: "Pineapple", price: 80000, futurePrice: 82000 }, // Increased
+            { name: "Papaya", price: 40000, futurePrice: 42000 },    // Increased
+            { name: "Coconut", price: 30000, futurePrice: 28000 },   // Decreased
+            { name: "Strawberry", price: 150000, futurePrice: 148000 }, // Decreased
+            { name: "Pomegranate", price: 100000, futurePrice: 102000 }, // Increased
+            { name: "Coffee Beans", price: 200000, futurePrice: 198000 }, // Decreased
+            { name: "Tea Leaves", price: 180000, futurePrice: 185000 }, // Increased
+            { name: "Cashew Nut", price: 700000, futurePrice: 690000 }, // Decreased
+            { name: "Almond", price: 800000, futurePrice: 820000 }, // Increased
+            { name: "Walnut", price: 900000, futurePrice: 880000 }, // Decreased
+            { name: "Cucumber", price: 25000, futurePrice: 26000 }, // Increased
+            { name: "Brinjal (Eggplant)", price: 18000, futurePrice: 17500 }, // Decreased
+            { name: "Lady Finger (Okra)", price: 20000, futurePrice: 21000 }  // Increased
+        ];
+
+        const tableBody = document.querySelector("#priceTable tbody");
+        const cropNames = [];
+        const currentPrices = [];
+        const futurePrices = [];
+
+        // Populate table with crop data
+        crops.forEach(crop => {
+            let trendArrow = "";
+            if (crop.futurePrice > crop.price) {
+                trendArrow = `<span class="increase">⬆️</span>`;
+            } else if (crop.futurePrice < crop.price) {
+                trendArrow = `<span class="decrease">⬇️</span>`;
+            } else {
+                trendArrow = `<span class="neutral">➖</span>`;
+            }
+
+            const row = `
+                <tr>
+                    <td>${crop.name}</td>
+                    <td>₹${crop.price.toLocaleString()}</td>
+                    <td>₹${crop.futurePrice.toLocaleString()}</td>
+                    <td>${trendArrow}</td>
+                </tr>
+            `;
+            tableBody.innerHTML += row;
+
+            // Store data for the chart
+            cropNames.push(crop.name);
+            currentPrices.push(crop.price);
+            futurePrices.push(crop.futurePrice);
+        });
+
+        // Create chart
+        const ctx = document.getElementById("cropPriceChart").getContext("2d");
+        new Chart(ctx, {
+            type: "bar",
+            data: {
+                labels: cropNames,
+                datasets: [
+                    {
+                        label: "Current Price (₹ per ton)",
+                        data: currentPrices,
+                        backgroundColor: "rgba(54, 162, 235, 0.7)",
+                        borderColor: "rgba(54, 162, 235, 1)",
+                        borderWidth: 1
+                    },
+                    {
+                        label: "Future Price (₹ per ton)",
+                        data: futurePrices,
+                        backgroundColor: "rgba(255, 99, 132, 0.7)",
+                        borderColor: "rgba(255, 99, 132, 1)",
+                        borderWidth: 1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
